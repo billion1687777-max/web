@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧸 玩具店創意命名與品牌展示系統</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #fefce8;
+        }
+        .font-fredoka {
+            font-family: 'Fredoka', cursive, 'Noto Sans TC', sans-serif;
+        }
+        .toy-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .toy-card:hover {
+            transform: translateY(-6px) rotate(1deg);
+            box-shadow: 0 20px 25px -5px rgba(245, 158, 11, 0.2), 0 10px 10px -5px rgba(245, 158, 11, 0.1);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col">
+
+    <!-- Header / Hero Section -->
+    <header class="gradient-bg text-white shadow-lg relative overflow-hidden">
+        <div class="absolute -right-10 -bottom-10 opacity-20 text-9xl">🧸</div>
+        <div class="absolute left-5 top-5 opacity-20 text-7xl">🎨</div>
+        <div class="max-w-6xl mx-mx-auto px-4 py-12 text-center relative z-10">
+            <span class="bg-white/20 text-white font-semibold px-4 py-1.5 rounded-full text-sm backdrop-blur-md inline-block mb-3">
+                ✨ 2026 玩具店品牌靈感與命名指南
+            </span>
+            <h1 class="text-4xl md:text-6xl font-bold font-fredoka mb-4 tracking-wide">
+                🧸 玩具店創意命名靈感與展示
+            </h1>
+            <p class="text-lg md:text-xl text-amber-50 max-w-2xl mx-auto font-medium">
+                結合奇幻童趣、懷舊經典、益智探索與永續環保四大核心風格，助您打造最吸睛的玩具品牌名稱！
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-8 flex-grow">
+        
+        <!-- Interactive Controls -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-amber-100 mb-8">
+            <div class="flex flex-col md:flex-row gap-4 justify-between items-center">
+                <!-- Category Filters -->
+                <div class="flex flex-wrap gap-2 justify-center" id="categoryFilters">
+                    <button onclick="filterCategory('all')" class="cat-btn active px-4 py-2 rounded-xl text-sm font-bold transition bg-amber-500 text-white shadow-md shadow-amber-200" data-cat="all">
+                        🌟 全部風格 (20)
+                    </button>
+                    <button onclick="filterCategory('whimsical')" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-slate-100 text-slate-600 hover:bg-amber-100" data-cat="whimsical">
+                        🎈 奇幻童趣
+                    </button>
+                    <button onclick="filterCategory('classic')" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-slate-100 text-slate-600 hover:bg-amber-100" data-cat="classic">
+                        👑 懷舊經典
+                    </button>
+                    <button onclick="filterCategory('stem')" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-slate-100 text-slate-600 hover:bg-amber-100" data-cat="stem">
+                        🚀 益智探索
+                    </button>
+                    <button onclick="filterCategory('eco')" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-slate-100 text-slate-600 hover:bg-amber-100" data-cat="eco">
+                        🌱 永續環保
+                    </button>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex gap-3 w-full md:w-auto">
+                    <button onclick="rollRandomName()" class="w-full md:w-auto bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white px-5 py-2.5 rounded-xl font-bold shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-dice"></i> 抽靈感幸運轉盤
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="mt-4 relative">
+                <input type="text" id="searchInput" oninput="searchNames()" placeholder="搜尋關鍵字（例如：木製、積木、魔法、Toy...）" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400"></i>
+            </div>
+        </div>
+
+        <!-- Name Cards Grid -->
+        <div id="namesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- JavaScript will populate cards here -->
+        </div>
+
+        <!-- Branding Formula & Strategy -->
+        <section class="mt-16 bg-white rounded-3xl p-8 border border-amber-100 shadow-sm">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+                <span class="bg-amber-100 text-amber-600 w-10 h-10 rounded-2xl flex items-center justify-center text-lg">💡</span>
+                玩具店命名四大黃金公式
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="p-5 rounded-2xl bg-amber-50/50 border border-amber-100">
+                    <h3 class="font-bold text-amber-900 text-lg mb-2">1. 諧音與疊字韻律感</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        利用輕鬆發音的重複音節或英文押韻（如 Blocks & Giggles, Toytopia），讓小朋友讀起來順口，大人聽了會心一笑。
+                    </p>
+                </div>
+                <div class="p-5 rounded-2xl bg-amber-50/50 border border-amber-100">
+                    <h3 class="font-bold text-amber-900 text-lg mb-2">2. 情感共鳴與世代傳承</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        結合傳承感與溫馨回憶（如 The Toy Chest, Timeless Toys），強調高品質木製玩具與耐玩經典，打動著重品質的家長。
+                    </p>
+                </div>
+                <div class="p-5 rounded-2xl bg-amber-50/50 border border-amber-100">
+                    <h3 class="font-bold text-amber-900 text-lg mb-2">3. 啟發學習與科學探索</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        加入實驗室、發明家、想像力等關鍵詞（如 Wonder Lab, Brainy Blocks），傳達「玩中學」與 STEM 益智理念。
+                    </p>
+                </div>
+                <div class="p-5 rounded-2xl bg-amber-50/50 border border-amber-100">
+                    <h3 class="font-bold text-amber-900 text-lg mb-2">4. 永續自然與材質透明</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        強調無毒、天然木材與環保理念（如 EcoPlay, Wooden Wonders），精準對接現代綠色消費與母嬰安全趨勢。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Saved Names Drawer / Section -->
+        <section class="mt-10 bg-amber-900 text-white rounded-3xl p-8 shadow-xl">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-bookmark text-amber-400"></i> 我的最愛清單
+                </h3>
+                <button onclick="clearSaved()" class="text-xs text-amber-300 hover:underline">清空收藏</button>
+            </div>
+            <div id="savedContainer" class="flex flex-wrap gap-2">
+                <p class="text-amber-200/70 text-sm">點擊卡片上的 ❤️ 即可將喜歡的名稱加入收藏清單！</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-center py-6 border-t border-slate-800 text-sm mt-12">
+        <p>🧸 玩具店品牌命名指南 &copy; 2026. 內容基於實務品牌趨勢與 Shopify、eComStart 研究報告彙整。</p>
+    </footer>
+
+    <!-- Random Modal -->
+    <div id="randomModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border-4 border-amber-300 relative animate-bounce-short">
+            <button onclick="closeModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+            <div class="text-5xl mb-3">✨</div>
+            <h3 class="text-sm font-bold text-amber-600 uppercase tracking-widest mb-1">今日為您推薦靈感</h3>
+            <h2 id="modalName" class="text-3xl font-extrabold text-slate-800 font-fredoka my-2">--</h2>
+            <p id="modalSub" class="text-amber-700 font-medium mb-3">--</p>
+            <p id="modalDesc" class="text-slate-600 text-sm bg-amber-50 p-3 rounded-xl mb-6">--</p>
+            <button onclick="rollRandomName()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 px-6 rounded-xl text-sm transition">
+                <i class="fa-solid fa-rotate"></i> 再抽一次
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 text-white px-4 py-2.5 rounded-xl text-sm shadow-xl hidden z-50 transition">
+        <i class="fa-solid fa-circle-check text-green-400 mr-2"></i> <span id="toastMsg">已複製名稱！</span>
+    </div>
+
+    <script>
+        const toyNames = [
+            { id: 1, name: "Toytopia", sub: "玩具烏托邦", cat: "whimsical", desc: "將玩具與烏托邦結合，塑造出充滿無限想像與歡笑的理想樂園空間。", tags: ["歡樂", "連鎖風格", "英式童趣"] },
+            { id: 2, name: "Blocks & Giggles", sub: "積木與笑聲", cat: "whimsical", desc: "運用經典聲韻疊字，傳遞積木堆疊與孩子純真笑聲的畫面感。", tags: ["疊字韻律", "幼童玩具", "親和力"] },
+            { id: 3, name: "Tic-Tac-Toy", sub: "井字玩具館", cat: "whimsical", desc: "借用 Tic-Tac-Toe 遊戲的雙關諧音，俏皮又令人過目不忘。", tags: ["諧音雙關", "桌遊玩具", "好記名"] },
+            { id: 4, name: "Giggly Glee", sub: "歡笑派對王國", cat: "whimsical", desc: "充滿快樂感染力的名字，特別適合學齡前玩具與絨毛玩偶類別。", tags: ["學齡前", "親幼風格", "好感度"] },
+            { id: 5, name: "The Toy Chest", sub: "寶藏玩具箱", cat: "classic", desc: "極具懷舊與經典質感，讓人想起打開阿公阿嬤家玩具箱的驚喜感。", tags: ["懷舊傳承", "木製玩具", "經典風格"] },
+            { id: 6, name: "Timeless Toys", sub: "永恆時光玩具店", cat: "classic", desc: "強調耐玩、可傳承世代的高品質玩具，深深打動注重質感的家長。", tags: ["高品質", "工藝木作", "典雅風格"] },
+            { id: 7, name: "Little Toy Haven", sub: "小玩具避風港", cat: "classic", desc: "給人溫馨、安全與備受呵護的氛圍，適合精品溫馨小店。", tags: ["精品玩具", "溫馨選品", "質感小店"] },
+            { id: 8, name: "Teddy Bear Kingdom", sub: "泰迪熊王國", cat: "classic", desc: "以童年不可或缺的熊熊玩偶為核心標籤，建立極強的情感連結。", tags: ["絨毛玩偶", "情感共鳴", "經典形象"] },
+            { id: 9, name: "Wonder Lab Toys", sub: "奇幻實驗室", cat: "stem", desc: "將科學實驗與玩具結合，專注於 STEM 益智、程式與科學探索工具。", tags: ["STEM", "科學實驗", "啟發思考"] },
+            { id: 10, name: "Brainy Blocks", sub: "聰明積木工作室", cat: "stem", desc: "點出「玩積木長智慧」的育兒訴求，結合益智幾何與邏輯訓練。", tags: ["益智積木", "邏輯思考", "家長最愛"] },
+            { id: 11, name: "Imagination Station", sub: "想像力轉運站", cat: "stem", desc: "象徵每個孩子在這裡都能搭乘想像力列車，發揮無限創意。", tags: ["開放式玩具", "角色扮演", "創意無界"] },
+            { id: 12, name: "Creative Corner", sub: "創意角落", cat: "stem", desc: "簡潔明快的名號，適合主打 DIY 手作、畫畫與黏土藝術的玩具空間。", tags: ["DIY手作", "美感培養", "藝術繪畫"] },
+            { id: 13, name: "EcoPlay", sub: "綠色童樂", cat: "eco", desc: "結合 Eco 與 Play，直接溝通環保、無毒與天然有機的材質特色。", tags: ["永續環保", "無毒安全", "現代時尚"] },
+            { id: 14, name: "Wooden Wonders", sub: "原木奇蹟玩具館", cat: "eco", desc: "強調天然木質觸感與樸實溫潤質感，吸引熱愛北歐風與自然系的家長。", tags: ["北歐風", "天然原木", "質感生活"] },
+            { id: 15, name: "Green Sprouts Toys", sub: "綠芽童玩選品店", cat: "eco", desc: "象徵孩子如同幼芽般安全健康成長，專為嬰幼兒安心玩具打造。", tags: ["嬰幼兒", "有機棉", "綠色生活"] },
+            { id: 16, name: "Magic Sandbox", sub: "魔法沙坑", cat: "whimsical", desc: "沙坑是孩子最愛的探索天地，加上「魔法」讓品牌充滿好奇心。", tags: ["戶外探索", "感官訓練", "歡樂奇幻"] },
+            { id: 17, name: "Little Inventors", sub: "小小發明家工作室", cat: "stem", desc: "滿足孩子拆解與創造的好奇心，鎖定智高、樂高與齒輪玩具族群。", tags: ["樂高積木", "創客教育", "成就感"] },
+            { id: 18, name: "Playful Treasures", sub: "童趣珍藏館", cat: "classic", desc: "將玩具視為珍貴的童年禮物與收藏品，極具質感品牌定位。", tags: ["禮品首選", "收藏級玩具", "精緻包裝"] },
+            { id: 19, name: "Cloud Nine Toys", sub: "九號雲端玩具箱", cat: "whimsical", desc: "英文 On Cloud Nine 代表無比快樂，象徵帶給孩子雲端般的幸福。", tags: ["幸福感", "禮物專賣", "英倫感"] },
+            { id: 20, name: "Earth Friendly Toys", sub: "大地好朋友玩具社", cat: "eco", desc: "強調可回收材質、公平貿易與愛護地球理念的當代指標店家。", tags: ["永續地球", "環保減塑", "永續願景"] }
+        ];
+
+        let activeCat = 'all';
+        let savedList = JSON.parse(localStorage.getItem('savedToyNames') || '[]');
+
+        function renderCards() {
+            const container = document.getElementById('namesGrid');
+            const searchVal = document.getElementById('searchInput').value.toLowerCase();
+
+            const filtered = toyNames.filter(item => {
+                const matchCat = (activeCat === 'all' || item.cat === activeCat);
+                const matchSearch = item.name.toLowerCase().includes(searchVal) ||
+                                    item.sub.toLowerCase().includes(searchVal) ||
+                                    item.desc.toLowerCase().includes(searchVal) ||
+                                    item.tags.some(t => t.toLowerCase().includes(searchVal));
+                return matchCat && matchSearch;
+            });
+
+            if(filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-white rounded-3xl border border-slate-100">
+                        <div class="text-4xl mb-2">🔍</div>
+                        <p class="text-slate-500 font-medium">沒有找到符合條件的玩具店名稱，請試試其他關鍵字！</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const isSaved = savedList.includes(item.id);
+                const catLabel = {
+                    whimsical: '🎈 奇幻童趣',
+                    classic: '👑 懷舊經典',
+                    stem: '🚀 益智探索',
+                    eco: '🌱 永續環保'
+                }[item.cat];
+
+                return `
+                    <div class="toy-card bg-white rounded-3xl p-6 border border-amber-100 shadow-sm flex flex-col justify-between relative">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+                                    ${catLabel}
+                                </span>
+                                <button onclick="toggleSave(${item.id})" class="text-xl transition ${isSaved ? 'text-rose-500' : 'text-slate-300 hover:text-rose-400'}">
+                                    <i class="fa-solid fa-heart"></i>
+                                </button>
+                            </div>
+                            <h3 class="text-2xl font-extrabold text-slate-800 font-fredoka mb-1 flex items-center justify-between">
+                                ${item.name}
+                                <button onclick="copyText('${item.name}')" title="複製名稱" class="text-xs bg-slate-100 hover:bg-amber-100 text-slate-600 px-2 py-1 rounded-lg font-normal transition">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </h3>
+                            <p class="text-amber-600 font-bold text-sm mb-3">${item.sub}</p>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">${item.desc}</p>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100">
+                                ${item.tags.map(tag => `<span class="text-xs bg-slate-50 text-slate-500 px-2 py-0.5 rounded-md">#${tag}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            updateSavedUI();
+        }
+
+        function filterCategory(cat) {
+            activeCat = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if(btn.dataset.cat === cat) {
+                    btn.classList.add('bg-amber-500', 'text-white', 'shadow-md', 'shadow-amber-200');
+                    btn.classList.remove('bg-slate-100', 'text-slate-600');
+                } else {
+                    btn.classList.remove('bg-amber-500', 'text-white', 'shadow-md', 'shadow-amber-200');
+                    btn.classList.add('bg-slate-100', 'text-slate-600');
+                }
+            });
+            renderCards();
+        }
+
+        function searchNames() {
+            renderCards();
+        }
+
+        function toggleSave(id) {
+            if(savedList.includes(id)) {
+                savedList = savedList.filter(item => item !== id);
+                showToast('已從收藏清單移除');
+            } else {
+                savedList.push(id);
+                showToast('成功加入收藏清單！❤️');
+            }
+            localStorage.setItem('savedToyNames', JSON.stringify(savedList));
+            renderCards();
+        }
+
+        function clearSaved() {
+            savedList = [];
+            localStorage.setItem('savedToyNames', JSON.stringify(savedList));
+            renderCards();
+            showToast('已清空收藏清單');
+        }
+
+        function updateSavedUI() {
+            const container = document.getElementById('savedContainer');
+            if(savedList.length === 0) {
+                container.innerHTML = `<p class="text-amber-200/70 text-sm">點擊卡片上的 ❤️ 即可將喜歡的名稱加入收藏清單！</p>`;
+                return;
+            }
+            const items = toyNames.filter(n => savedList.includes(n.id));
+            container.innerHTML = items.map(item => `
+                <span class="bg-amber-800 text-amber-100 px-3 py-1.5 rounded-xl text-sm font-semibold flex items-center gap-2 border border-amber-700">
+                    ${item.name} (${item.sub})
+                    <button onclick="toggleSave(${item.id})" class="text-amber-300 hover:text-white">&times;</button>
+                </span>
+            `).join('');
+        }
+
+        function rollRandomName() {
+            const randomItem = toyNames[Math.floor(Math.random() * toyNames.length)];
+            document.getElementById('modalName').innerText = randomItem.name;
+            document.getElementById('modalSub').innerText = randomItem.sub;
+            document.getElementById('modalDesc').innerText = randomItem.desc;
+            document.getElementById('randomModal').classList.remove('hidden');
+            document.getElementById('randomModal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('randomModal').classList.add('hidden');
+            document.getElementById('randomModal').classList.remove('flex');
+        }
+
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(`已複製：「${text}」`);
+            });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+
+        // Initial render
+        renderCards();
+    </script>
+</body>
+</html>
